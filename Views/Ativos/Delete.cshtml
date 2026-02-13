@@ -1,0 +1,108 @@
+@model SistemaAtivos.Models.Ativo
+@{
+    ViewData["Title"] = "Excluir Ativo";
+}
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="alert alert-danger">
+            <h4>
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                Tem certeza que deseja excluir este ativo?
+            </h4>
+            <p class="mb-0">Esta ação não pode ser desfeita.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-trash me-2"></i>
+                    Detalhes do Ativo
+                </h4>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">
+                        <i class="bi bi-tag me-1"></i>
+                        @Html.DisplayNameFor(model => model.Patrimonio)
+                    </dt>
+                    <dd class="col-sm-8">
+                        <span class="badge bg-primary fs-6">@Html.DisplayFor(model => model.Patrimonio)</span>
+                    </dd>
+
+                    <dt class="col-sm-4">
+                        <i class="bi bi-laptop me-1"></i>
+                        @Html.DisplayNameFor(model => model.TipoAtivo)
+                    </dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.TipoAtivo)</dd>
+
+                    <dt class="col-sm-4">
+                        <i class="bi bi-upc-scan me-1"></i>
+                        @Html.DisplayNameFor(model => model.NumeroSerie)
+                    </dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.NumeroSerie)</dd>
+
+                    <dt class="col-sm-4">
+                        <i class="bi bi-award me-1"></i>
+                        @Html.DisplayNameFor(model => model.Marca)
+                    </dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Marca)</dd>
+
+                    <dt class="col-sm-4">
+                        <i class="bi bi-cpu me-1"></i>
+                        @Html.DisplayNameFor(model => model.Modelo)
+                    </dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Modelo)</dd>
+
+                    <dt class="col-sm-4">
+                        <i class="bi bi-geo-alt me-1"></i>
+                        @Html.DisplayNameFor(model => model.Localizacao)
+                    </dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Localizacao)</dd>
+
+                    <dt class="col-sm-4">
+                        <i class="bi bi-person-badge me-1"></i>
+                        @Html.DisplayNameFor(model => model.Responsavel)
+                    </dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Responsavel!.NomeCompleto)</dd>
+
+                    <dt class="col-sm-4">
+                        <i class="bi bi-person-check me-1"></i>
+                        @Html.DisplayNameFor(model => model.UserVinculado)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @if (!string.IsNullOrWhiteSpace(Model.UserVinculado))
+                        {
+                            @Model.UserVinculado
+                        }
+                        else
+                        {
+                            <span class="text-muted">Não vinculado</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-4">
+                        <i class="bi bi-calendar me-1"></i>
+                        @Html.DisplayNameFor(model => model.DataCadastro)
+                    </dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.DataCadastro)</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white">
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a asp-action="Index" class="btn btn-secondary btn-lg">
+                            <i class="bi bi-x-circle me-2"></i>
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="bi bi-trash me-2"></i>
+                            Confirmar Exclusão
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

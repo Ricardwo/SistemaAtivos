@@ -1,0 +1,44 @@
+@model IEnumerable<SistemaAtivos.Models.Ativo>
+@{
+    ViewData["Title"] = "Ativos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Ativos</h1>
+    <a asp-action="Create" class="btn btn-primary">Novo Ativo</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.TipoAtivo)</th>
+                    <th>@Html.DisplayNameFor(model => model.NumeroSerie)</th>
+                    <th>@Html.DisplayNameFor(model => model.Marca)</th>
+                    <th>@Html.DisplayNameFor(model => model.Modelo)</th>
+                    <th>@Html.DisplayNameFor(model => model.Localizacao)</th>
+                    <th>@Html.DisplayNameFor(model => model.Responsavel)</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.TipoAtivo)</td>
+                        <td>@Html.DisplayFor(modelItem => item.NumeroSerie)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Marca)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Modelo)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Localizacao)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Responsavel!.NomeCompleto)</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Excluir</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

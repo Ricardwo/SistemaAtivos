@@ -1,0 +1,121 @@
+@model SistemaAtivos.Models.Ativo
+@{
+    ViewData["Title"] = "Novo Ativo";
+}
+
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Cadastrar Novo Ativo
+                </h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Patrimonio" class="form-label">
+                                <i class="bi bi-tag me-1"></i>
+                                @Html.DisplayNameFor(model => model.Patrimonio)
+                            </label>
+                            <input asp-for="Patrimonio" class="form-control" placeholder="Ex: 001234" />
+                            <span asp-validation-for="Patrimonio" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="TipoAtivo" class="form-label">
+                                <i class="bi bi-laptop me-1"></i>
+                                @Html.DisplayNameFor(model => model.TipoAtivo)
+                            </label>
+                            <input asp-for="TipoAtivo" class="form-control" placeholder="Ex: Notebook, Desktop, Monitor" />
+                            <span asp-validation-for="TipoAtivo" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="NumeroSerie" class="form-label">
+                                <i class="bi bi-upc-scan me-1"></i>
+                                @Html.DisplayNameFor(model => model.NumeroSerie)
+                            </label>
+                            <input asp-for="NumeroSerie" class="form-control" placeholder="Ex: SN123456789" />
+                            <span asp-validation-for="NumeroSerie" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Marca" class="form-label">
+                                <i class="bi bi-award me-1"></i>
+                                @Html.DisplayNameFor(model => model.Marca)
+                            </label>
+                            <input asp-for="Marca" class="form-control" placeholder="Ex: Dell, HP, Lenovo" />
+                            <span asp-validation-for="Marca" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Modelo" class="form-label">
+                                <i class="bi bi-cpu me-1"></i>
+                                @Html.DisplayNameFor(model => model.Modelo)
+                            </label>
+                            <input asp-for="Modelo" class="form-control" placeholder="Ex: Latitude 5420" />
+                            <span asp-validation-for="Modelo" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Localizacao" class="form-label">
+                                <i class="bi bi-geo-alt me-1"></i>
+                                @Html.DisplayNameFor(model => model.Localizacao)
+                            </label>
+                            <input asp-for="Localizacao" class="form-control" placeholder="Ex: Sala 101, TI, Financeiro" />
+                            <span asp-validation-for="Localizacao" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ResponsavelId" class="form-label">
+                                <i class="bi bi-person-badge me-1"></i>
+                                @Html.DisplayNameFor(model => model.ResponsavelId)
+                            </label>
+                            <select asp-for="ResponsavelId" class="form-select" asp-items="ViewBag.Usuarios">
+                                <option value="">Selecione um responsável</option>
+                            </select>
+                            <span asp-validation-for="ResponsavelId" class="text-danger"></span>
+                            <small class="form-text text-muted">Responsável pela gestão do ativo</small>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="UserVinculado" class="form-label">
+                                <i class="bi bi-person-check me-1"></i>
+                                @Html.DisplayNameFor(model => model.UserVinculado)
+                            </label>
+                            <input asp-for="UserVinculado" class="form-control" placeholder="Ex: João Silva, Maria Santos" />
+                            <span asp-validation-for="UserVinculado" class="text-danger"></span>
+                            <small class="form-text text-muted">Nome do usuário que está utilizando o ativo (opcional)</small>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-x-circle me-2"></i>
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-2"></i>
+                            Salvar Ativo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
